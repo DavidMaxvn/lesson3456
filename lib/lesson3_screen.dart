@@ -88,27 +88,34 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  int soLanBamNut = 0;
+  // int soLanBamNut = 0;
   runApp(
     MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'My app', // used by the OS tosk switcher
-      home: Scaffold(
-        appBar: AppBar(title: Text('My Test Home Page')), // AppBar
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('Day la Page 2'),
-              ElevatedButton(
-                onPressed: () {
-                  soLanBamNut++;
-                  print('nut da duoc bam! $soLanBamNut');
-                },
-                child: Text("Click me!"),
-              ), // ElevatedButton
-            ],
+      home: buildHomeScreen(),
+    ),
+  );
+}
+
+Widget buildHomeScreen() {
+  return Scaffold(
+    appBar: AppBar(title: Text('My Test Home Page')), // AppBar
+    body: Container(
+      alignment: Alignment.center,
+      width: 390,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        // crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text('Home Screen'),
+          SizedBox(height: 20),
+          Image.network(
+            'https://codefresher.vn/wp-content/uploads/2023/12/Banner-06-kh-Flutter.jpg',
+            width: 200,
+            height: 200,
           ),
-        ),
+        ],
       ),
     ),
   );
